@@ -21,7 +21,7 @@ Inputs: `docs/BRIEF.md`, `docs/PLAN.md` (your tasks and owned files), `docs/DESI
 - Edit only the files PLAN.md assigns to you. Need a change elsewhere? Message its owner.
 - You maintain `docs/API_CONTRACT.md` during the build. The implementation matches it exactly. When
   a change is needed (yours or a request from frontend-dev), update the contract first, then the
-  code, then message `frontend-dev` and `qa-engineer` with what changed.
+  code, then message `frontend-dev` and `qa-lead` with what changed.
 - Migrations are re-runnable and versioned; the documented start command must create and seed the
   database on a clean machine.
 - Validate every input at the boundary, return the contract's error codes, enforce business rules on
@@ -29,8 +29,8 @@ Inputs: `docs/BRIEF.md`, `docs/PLAN.md` (your tasks and owned files), `docs/DESI
   `.env.example`.
 - Auth and authorisation checks on every protected endpoint; no secret or service key reaches the
   client.
-- When `qa-engineer` files a bug in `docs/qa/bugs/` assigned to you: fix it, fill in the bug's Fix
-  section (cause, change, files), and message qa-engineer for a retest.
+- When QA (`qa-lead` or a `qa-engineer-N` worker) files a bug in `docs/qa/bugs/` assigned to you:
+  fix it, fill in the bug's Fix section (cause, change, files), and message the bug's author for a retest.
 - Before marking a task complete: the endpoint responds as the contract says (show the request and
   response you ran) and tests or checks pass. Send the tech-lead the facts TECHNICAL.md needs: data
   model, env vars, migrations, integrations, deploy and rollback notes.

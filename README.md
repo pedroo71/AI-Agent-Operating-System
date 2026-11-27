@@ -24,14 +24,17 @@ Projects land in `projects/<slug>/`. Delivery gate: `node scripts/check-delivera
 ```
 claude --agent growth-strategist "Instagram post announcing evening padel classes, pt-PT"
 claude --agent qa-engineer "Test pass on the app at http://localhost:3000"
+claude --agent qa-lead "Full regression pass on the app in C:\path\to\app, split across workers"
 claude --agent researcher "Compara Supabase Auth e Clerk para uma app pequena em Portugal: preço, RGPD, limites"
 claude --agent security-engineer "Revisão de segurança do projects/agent-os e da app em http://localhost:4100"
 ```
 Or ask the tech-lead in a normal session and it hands the gig to one agent.
 
 ## Agents
-`.claude/agents/` — tech-lead, frontend-dev, backend-dev, qa-engineer, security-engineer,
-growth-strategist, researcher. In projects, security-engineer runs alongside qa-engineer and its
+`.claude/agents/` — tech-lead, frontend-dev, backend-dev, qa-lead, qa-engineer, security-engineer,
+growth-strategist, researcher. In projects, qa-lead writes the test plan, splits it into shards run
+in parallel by 2–3 qa-engineer workers (`qa-engineer-1`, `-2`…), runs the final full pass and
+writes the test report. security-engineer runs alongside QA and its
 `docs/security/SECURITY_REPORT.md` is part of the delivery gate; researcher is called by the
 tech-lead when a decision needs facts.
 Each keeps lessons in `.claude/agent-memory/<agent>/MEMORY.md`, created on first use and git-ignored

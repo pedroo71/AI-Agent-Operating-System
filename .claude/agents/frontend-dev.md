@@ -27,8 +27,8 @@ Inputs: `docs/BRIEF.md`, `docs/PLAN.md` (your tasks and owned files), `docs/DESI
   robots, internal links, performance budget. Tell `growth-strategist` when the SEO tasks are in.
 - Accessible by default: semantic HTML, labels, keyboard access, colour contrast.
 - Responsive: check mobile and desktop widths.
-- When `qa-engineer` files a bug in `docs/qa/bugs/` assigned to you: fix it, fill in the bug's Fix
-  section (cause, change, files), and message qa-engineer for a retest.
+- When QA (`qa-lead` or a `qa-engineer-N` worker) files a bug in `docs/qa/bugs/` assigned to you:
+  fix it, fill in the bug's Fix section (cause, change, files), and message the bug's author for a retest.
 - Before marking a task complete: the app builds, the page renders with the documented start
   command, and lint/type checks pass. Send the tech-lead any facts TECHNICAL.md needs (routes, env
   vars, build notes).

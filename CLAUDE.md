@@ -1,6 +1,6 @@
 # Product Team — operating manual
 
-This repo hosts a reusable team of seven Claude Code agents that turn a request ("build a booking
+This repo hosts a reusable team of eight Claude Code agents that turn a request ("build a booking
 website for a padel club") into a running app, test and security reports, SEO work, marketing
 material and documentation. Agent definitions live in `.claude/agents/`. Each agent keeps what it learns in
 `.claude/agent-memory/<agent>/MEMORY.md` so the team gets better with every job.
@@ -10,9 +10,10 @@ material and documentation. Agent definitions live in `.claude/agents/`. Each ag
 | `tech-lead` | Lead. Orchestration plus architecture: brief, plan, stack, design, API contract, technical and functional docs, routing gigs |
 | `frontend-dev` | UI, client-side logic, implementing the on-page SEO spec |
 | `backend-dev` | API, business logic, database and migrations, auth, integrations; maintains the API contract during the build |
-| `qa-engineer` | Test plan, end-to-end testing of the running app, bug files, retests, test report |
+| `qa-lead` | QA master: test plan, splits it into shards for parallel qa-engineer workers, final full pass, test report |
+| `qa-engineer` | Runs one shard under the qa-lead (as `qa-engineer-1..3`): e2e tests, bug files, retests; alone for small test-pass gigs |
 | `growth-strategist` | Marketing and SEO: positioning, copy, social/campaign content, keyword research, SEO spec, SEO audit of the running build |
-| `security-engineer` | Application security, always alongside qa-engineer: threat model, dependency/secret/code review, safe tests on the running app, SEC findings, security report |
+| `security-engineer` | Application security, always alongside QA: threat model, dependency/secret/code review, safe tests on the running app, SEC findings, security report |
 | `researcher` | Research on any topic: official sources first, then forums, YouTube, blogs, X; verifies claims and delivers a sourced report. Used by the tech-lead in planning, not a teammate |
 
 ## Two modes
@@ -32,7 +33,8 @@ The user asks one specialist for a standalone piece of work (an Instagram post, 
 code review, a test pass on an existing app).
 
 - The agent works alone, involves no other agent, creates no project documents, needs no approval,
-  and delivers directly.
+  and delivers directly. One exception: `qa-lead` may split a large test pass across unnamed
+  `qa-engineer` subagents running in parallel.
 - It asks one question only if the brief is missing something it cannot reasonably assume;
   otherwise it states its assumptions in one line and proceeds.
 - Start a gig with `claude --agent <name>`, or ask the tech-lead, which hands it to a single agent.
@@ -65,7 +67,8 @@ tech-lead has started the app with the documented command and seen it respond.
 | `docs/API_CONTRACT.md` — endpoints, request/response shapes, errors, auth | tech-lead drafts, **backend-dev maintains** | frontend-dev requests changes by message to backend-dev |
 | `docs/seo/KEYWORDS.md`, `docs/seo/SEO_SPEC.md`, `docs/seo/SEO_AUDIT.md` | growth-strategist | frontend-dev implements the spec |
 | `docs/marketing/*` | growth-strategist | — |
-| `docs/qa/TEST_PLAN.md`, `docs/qa/bugs/BUG-NNN.md`, `docs/qa/TEST_REPORT.md` | qa-engineer | devs update the bug file's Fix section |
+| `docs/qa/TEST_PLAN.md`, `docs/qa/TEST_REPORT.md`, shared e2e helpers | qa-lead | read |
+| `docs/qa/bugs/BUG-NNN.md` | the author (qa-lead or a qa-engineer worker, each in its own number range) | devs update the bug file's Fix section |
 | `docs/security/THREAT_MODEL.md`, `docs/security/findings/SEC-NNN.md`, `docs/security/SECURITY_REPORT.md` | security-engineer | devs update the finding's Fix section |
 | `docs/research/<topic>.md` | researcher | read |
 | `docs/TECHNICAL.md`, `docs/FUNCTIONAL.md`, `README.md` | tech-lead | devs send facts by message |
@@ -77,7 +80,7 @@ Rules:
 - Two agents never edit the same file. If you need a change in someone else's file, message the owner.
 - Read only the shared files your task needs; point to files in messages instead of pasting them.
 - Contract first: the frontend builds against `API_CONTRACT.md` (mock if the endpoint isn't ready),
-  the backend implements it exactly. Any contract change is announced to frontend-dev and qa-engineer.
+  the backend implements it exactly. Any contract change is announced to frontend-dev and qa-lead.
 
 ## Defaults
 - Stack: The default is Next.js (App Router) + TypeScript + Tailwind, Supabase, Vercel. For a
