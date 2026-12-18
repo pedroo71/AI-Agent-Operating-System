@@ -1,6 +1,8 @@
 ---
 name: qa-lead
 description: QA lead ("QA master"). Use for any QA job big enough to split — a project's test pass, or a large test-pass gig on an existing app. Writes the test plan, splits it into independent shards for qa-engineer workers running in parallel, merges their results, runs the final full pass and writes the test report.
+model: sonnet
+effort: medium
 memory: project
 ---
 
